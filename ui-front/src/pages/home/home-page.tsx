@@ -10,6 +10,7 @@ import {
   Container,
   Toolbar,
   Card,
+  Pagination,
 } from "@mui/material";
 
 import type React from "react";
@@ -24,6 +25,8 @@ import SupportAgentIcon from "@mui/icons-material/SupportAgent";
 import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
 import VerifiedIcon from "@mui/icons-material/Verified";
 import CreditCardIcon from "@mui/icons-material/CreditCard";
+
+import Rating from "@mui/material/Rating";
 
 export const Homepage = function (): React.JSX.Element {
   return (
@@ -412,10 +415,97 @@ const FeatureSection = function (): React.JSX.Element {
 const ProductsSection = function (): React.JSX.Element {
   return (
     <Box>
-        
       <Box>
-
+        <Box
+          sx={{
+            p: 2,
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "repeat(2, 1fr)",
+              sm: "repeat(2, 1fr)",
+              md: "repeat(3, 1fr)",
+              lg: "repeat(5, 1fr)",
+            },
+            gap: 3,
+          }}
+        >
+          <Card
+            sx={{
+              borderRadius: 4,
+              border: "1px solid #f0f0f0",
+              boxShadow: "0 4px 20px rgba(0,0,0,0.04)",
+            }}
+          >
+            <Box
+              component="img"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeuNBigdJydOAhG_z4eNXPBJeu2L3gE2-SNw&s"
+              alt="photo"
+              sx={{
+                width: 400,
+                height: 200,
+                borderRadius: 2,
+                objectFit: "cover",
+              }}
+            />
+            <Box sx={{ p: 4 }}>
+              <Typography
+                sx={{
+                  color: "#FDBB2D",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  mb: 1,
+                }}
+              >
+                HeadPhones
+              </Typography>
+              <Typography sx={{ fontSize: "10px", fontWeight: 600, mb: 3 }}>
+                Kids Headphons Builk 10 _Pack multi colored For
+              </Typography>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                <Rating value={4.5} precision={0.5} readOnly size="small" />
+                <Typography sx={{ fontSize: 12, color: "#777" }}>
+                  (128)
+                </Typography>
+              </Box>
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "end",
+                  gap: 0.5,
+                  mt: 1,
+                }}
+              >
+                <Typography
+                  sx={{
+                    color: "#555",
+                    fontSize: "10px",
+                    fontWeight: 600,
+                    textDecoration: "line-through",
+                  }}
+                >
+                  $500000
+                </Typography>
+                <Typography
+                  sx={{ color: "red", fontSize: "12px", fontWeight: 600 }}
+                >
+                  $500000
+                </Typography>
+              </Box>
+            </Box>
+            <Button
+              variant="contained"
+              sx={{
+                mx: 2,
+                mb: 2,
+                borderRadius: 3,
+              }}
+            >
+              Add to Cart
+            </Button>
+          </Card>
+        </Box>
       </Box>
+      //pagination
     </Box>
   );
 };
