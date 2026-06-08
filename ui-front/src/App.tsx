@@ -1,10 +1,12 @@
-import { Homepage } from "./pages/home/home-page";
-
+import { BrowserRouter, Routes } from "react-router-dom";
+import { AllROutes } from "./router/all-routes";
 function App() {
+  console.log(AllROutes);
   return (
     <div>
-      <Homepage />
-      
+      <BrowserRouter>
+        <AllROutes />
+      </BrowserRouter>
     </div>
   );
 }
